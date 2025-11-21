@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="template_alfa_surat_jalan_doc">
+        <t t-call="web.html_container">
+            <t t="docs" t-value="docs.with_context(lang=docs.env.user.lang)"/>
+            <t t-set="company" t-value="docs and docs[0].env.company or env.company"/>
+
+            <t t-foreach="docs" t-as="doc">
+                
+                <style type="text/css">
+                    .sj-layout {
+                        font-family: 'Helvetica', Arial, sans-serif;
+                        font-size: 11px;
+                        line-height: 1.4;
+                    }
+                    .text-end { text-align: right; }
+                    .text-center { text-align: center; }
+                    .fw-bold { font-weight: bold; }
+
+                    .table-bordered {
+                        border: 1px solid black;
+                        border-collapse: collapse;
+                    }
+                    .table-bordered th, .table-bordered td {
+                        border: 1px solid black;
+                        padding: 4px 6px;
+                        vertical-align: top;
+                    }
+                    
+                    .content-area {
+                        padding-bottom: 120px;
+                    }
+
+                    .sj-footer {
+                        width: 100%;
+                        font-size: 11px;
+                        text-align: center;
+                    }
+                </style>
+                
+                <div class="footer">
+                    <div class="sj-footer">
+                        <table style="width: 100%; border: none; text-align: center;">
+                            <tr>
+                                <td style="width: 33.3%;">Checker<br/><br/><br/>(___________________)</td>
+                                <td style="width: 33.3%;">Penerima,<br/><br/><br/>(___________________)</td>
+                                <td style="width: 33.3%;">Supir<br/><br/><br/>(___________________)</td>
+                            </tr>
+                        </table>
+                        <div style="width: 100%; text-align: center; margin-top: 15px; font-size: 9px;">
+                            Putih: untuk angkutan Merah: untuk Pabrik Kuning: untuk PT Alfa Omega Sukses Hijau: arsip
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page content-area sj-layout">
+                    
+                    <table style="width:100%; border:none; margin-bottom: 5px;">
+                        <tr>
+                            <td style="width:15%; vertical-align:top;">
+                                <img t-if="company and company.logo"
+                                     t-att-src="image_data_uri(company.logo)"
+                                     alt="Logo" style="max-height:60px; max-width:100%;"/>
+                            </td>
+                            <td style="width:45%; padding-left: 10px; vertical-align:top;">
+                                <div class="fw-bold text-uppercase"><span t-if="company" t-field="company.name"/></div>
+                                <div><span t-if="company.partner_id.street" t-field="company.partner_id.street"/></div>
+                                <div><span t-if="company.partner_id.street2" t-field="company.partner_id.street2"/></div>
+                                <div>
+                                    <span t-if="company.partner_id.city" t-field="company.partner_id.city"/>
+                                    <span t-if="company.partner_id.zip" t-field="company.partner_id.zip"/>
+                                </div>
+                            </td>
+                            <td style="width:40%; vertical-align:top; padding-left: 10px;">
+                                <div style="border: 1px solid black; padding: 8px;">
+                                    <h5 class="text-center" style="margin:0 0 8px 0;"><strong>SURAT JALAN MUAT / BONGKAR</strong></h5>
+                                    <table style="width:100%; border:none;">
+                                        <tr>
+                                            <td style="width: 35%;"><strong>No. Surat Jalan</strong></td>
+                                            <td>: <span t-field="doc.name"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Tanggal</strong></td>
+                                            <td>: <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d %B %Y')"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Kepada Yth</strong></td>
+                                            <td>: <span t-field="doc.partner_id.name"/></td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                    
+                    <div style="height: 3px; background-color: #000000; margin-bottom: 15px;"></div>
+                    <table class="table-bordered" style="width: 100%;">
+                       <tr>
+                            <td class="fw-bold" style="width: 25%;">NO POL</td>
+                            <td style="width: 25%;"><span t-field="doc.no_polisi"/></td>
+                            <td class="fw-bold" style="width: 25%;">TRANSPORTER</td>
+                            <td style="width: 25%;"><span t-field="doc.transporter"/></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">PELAYARAN / DEPO</td>
+                            <td><span t-field="doc.pelayaran_depo"/></td>
+                            <td class="fw-bold">STACK FULL DI</td>
+                            <td><span t-field="doc.stack_full_di"/></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">JENIS KENDARAAN</td>
+                            <td colspan="3"><span t-field="doc.jenis_kendaraan"/></td>
+                        </tr>
+                    </table>
+
+                    <table class="table-bordered" style="width: 100%; margin-top: 16px;">
+                        <thead class="text-center">
+                            <tr>
+                                <th class="fw-bold" style="width: 4%;">NO</th>
+                                <th class="fw-bold">TUJUAN</th>
+                                <th class="fw-bold">NO CONTAINER</th>
+                                <th class="fw-bold">JENIS BARANG</th>
+                                <th class="fw-bold" style="width: 10%;">JUMLAH</th>
+                                <th class="fw-bold" style="width: 15%;">TONASE/CBM</th>
+                                <th class="fw-bold" style="width: 20%;">KETERANGAN</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="i" t-value="1"/>
+                            <t t-foreach="doc.surat_jalan_line_ids" t-as="line">
+                                <tr>
+                                    <td class="text-center"><t t-esc="i"/><t t-set="i" t-value="i+1"/></td>
+                                    <td><span t-field="line.tujuan"/></td>
+                                    <td><span t-field="line.no_container"/></td>
+                                    <td><span t-field="line.jenis_barang"/></td>
+                                    <td class="text-center"><span t-field="line.jumlah"/></td>
+                                    <td><span t-field="line.tonase_cbm"/></td>
+                                    <td><span t-field="line.keterangan"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                    
+                    <p style="margin-top: 8px;">
+                        *Barang telah diterima dengan jumlah dan jenis yang benar dan baik
+                    </p>
+                    
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="alfa_job_quotation_chatter_view_form" model="ir.ui.view">
+        <field name="name">alfa.job.quotation.chatter.form</field>
+        <field name="model">alfa.job.quotation</field>
+        <field name="arch" type="xml">
+            <form string="Quotation">
+                <header>
+                    <button name="action_send" type="object" string="Mark as Sent" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <button name="action_approve" type="object" string="Approve" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'sent')]}"/>
+                    <button name="%(investment_tracking_chatter.action_alfa_quotation_print)d" string="Print Quotation" type="action" class="btn-secondary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,sent,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(investment_tracking_chatter.alfa_job_wip_action_from_quotation)d" type="action" class="oe_stat_button" icon="fa-star" attrs="{'invisible': [('job_order_count', '=', 0)]}">
+                            <field string="Job Order" name="job_order_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" attrs="{'readonly': [('state', 'in', ['approved', 'cancel'])]}"/>
+                            <field name="attn_ids" attrs="{'readonly': [('state', 'in', ['approved', 'cancel'])]}"/>
+                            <field name="cc_ids" widget="many2many_tags" attrs="{'readonly': [('state', 'in', ['approved', 'cancel'])]}"/>
+                        </group>
+                        <group>
+                            <field name="service_id" string="Judul Penawaran" attrs="{'readonly': [('state', 'in', ['approved', 'cancel'])]}"/>
+                            <field name="subject"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Rincian Penawaran">
+                            <field name="quotation_line_ids">
+                                <tree editable="bottom">
+                                    <field name="tujuan"/>
+                                    <field name="keterangan"/>
+                                    <field name="estimasi_waktu"/>
+                                    <field name="price" sum="Total"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Terms &amp; Conditions">
+                            <field name="notes"/>
+                        </page>
+                        <page string="Info Tanda Tangan">
+                            <group>
+                                <field name="signer_name"/>
+                                <field name="signer_position"/>
+                                <field name="signer_email"/>
+                            </group>
+                        </page>
+                    </notebook>
+
+                    <group class="oe_subtotal_footer oe_right">
+                        <field name="total_amount" class="oe_subtotal_footer_separator"/>
+                    </group>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="alfa_job_quotation_chatter_view_tree" model="ir.ui.view">
+        <field name="name">alfa.job.quotation.chatter.tree</field>
+        <field name="model">alfa.job.quotation</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="service_id"/>
+                <field name="total_amount" string="Total" sum="Total Approved Cost"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="alfa_job_quotation_chatter_action" model="ir.actions.act_window">
+        <field name="name">Quotations</field>
+        <field name="res_model">alfa.job.quotation</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

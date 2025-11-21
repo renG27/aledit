@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="alfa_customer_action" model="ir.actions.act_window">
+        <field name="name">Customers</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain" eval="[('category_id', 'in', [ref('investment_tracking_chatter.res_partner_category_customer')])]"/>
+        <field name="context" eval="{'default_category_id': [(4, ref('investment_tracking_chatter.res_partner_category_customer'))]}"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new customer.
+            </p>
+        </field>
+    </record>
+
+    <record id="alfa_investor_action" model="ir.actions.act_window">
+        <field name="name">Investors</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain" eval="[('user_ids.groups_id', 'in', [ref('investment_tracking_chatter.group_investment_investor')])]"/>
+        <field name="context" eval="{}"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new investor.
+            </p>
+        </field>
+    </record>
+
+    <record id="alfa_vendor_action" model="ir.actions.act_window">
+        <field name="name">Vendors</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain" eval="[('category_id', 'in', [ref('investment_tracking_chatter.res_partner_category_vendor')])]"/>
+        <field name="context" eval="{'default_category_id': [(4, ref('investment_tracking_chatter.res_partner_category_vendor'))]}"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new vendor.
+            </p>
+        </field>
+    </record>
+
+    <record id="alfa_driver_action" model="ir.actions.act_window">
+        <field name="name">Drivers</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain" eval="[('user_ids.groups_id', 'in', [ref('investment_tracking_chatter.group_investment_driver')])]"/>
+        <field name="context" eval="{}"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new driver.
+            </p>
+        </field>
+    </record>
+
+</odoo>

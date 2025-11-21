@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="alfa_surat_jalan_view_form" model="ir.ui.view">
+        <field name="name">alfa.surat.jalan.form</field>
+        <field name="model">alfa.surat.jalan</field>
+        <field name="arch" type="xml">
+            <form string="Surat Jalan">
+                <header>
+                    <button name="action_confirm_and_generate_number" string="Confirm &amp; Generate Number" type="object" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <button name="%(investment_tracking_chatter.action_alfa_surat_jalan_print)d" 
+                            string="Print Surat Jalan" type="action" class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'confirmed')]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_delivery_order" type="object" class="oe_stat_button" icon="fa-truck">
+                            <field string="Delivery Order" name="delivery_order_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <field name="wip_id"/>
+                        <field name="job_name"/>
+                        <field name="partner_id"/>
+                    </group>
+                    <group string="Informasi Surat Jalan">
+                        <field name="transporter"/>
+                        <field name="transporter_phone"/>
+                        <field name="no_polisi" required="1"/>
+                        <field name="jenis_kendaraan"/>
+                        <field name="pelayaran_depo"/>
+                        <field name="stack_full_di"/>
+                    </group>
+                    <notebook>
+                        <page string="Detail Barang">
+                            <field name="surat_jalan_line_ids">
+                                <tree editable="bottom">
+                                    <field name="tujuan"/>
+                                    <field name="no_container"/>
+                                    <field name="jenis_barang"/>
+                                    <field name="jumlah"/>
+                                    <field name="tonase_cbm"/>
+                                    <field name="keterangan"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="alfa_surat_jalan_view_tree" model="ir.ui.view">
+        <field name="name">alfa.surat.jalan.tree</field>
+        <field name="model">alfa.surat.jalan</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="wip_id"/>
+                <field name="no_polisi"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="alfa_surat_jalan_action" model="ir.actions.act_window">
+        <field name="name">Surat Jalan</field>
+        <field name="res_model">alfa.surat.jalan</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

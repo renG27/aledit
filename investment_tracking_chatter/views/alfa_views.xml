@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="alfa_job_service_chatter_view_tree" model="ir.ui.view">
+        <field name="name">alfa.job.service.chatter.tree</field>
+        <field name="model">alfa.job.service</field>
+        <field name="arch" type="xml">
+            <tree string="Services">
+                <field name="name"/>
+                <field name="product_type"/>
+                <field name="cost"/>
+            </tree>
+        </field>
+    </record>
+    <record id="alfa_job_service_chatter_view_form" model="ir.ui.view">
+        <field name="name">alfa.job.service.chatter.form</field>
+        <field name="model">alfa.job.service</field>
+        <field name="arch" type="xml">
+            <form string="Service">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="internal_ref"/>
+                        <field name="product_type"/>
+                        <field name="uom_id"/>
+                        <field name="cost"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="alfa_job_service_chatter_action" model="ir.actions.act_window">
+        <field name="name">Services</field>
+        <field name="res_model">alfa.job.service</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="alfa_job_wip_action_from_quotation" model="ir.actions.act_window">
+        <field name="name">Job Orders</field>
+        <field name="res_model">alfa.job.wip</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('quotation_id', '=', active_id)]</field>
+    </record>
+    <record id="alfa_vendor_bill_chatter_action_from_wip" model="ir.actions.act_window">
+        <field name="name">Vendor Bills</field>
+        <field name="res_model">alfa.project.vendor.bill</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'default_wip_id': active_id}</field>
+        <field name="domain">[('wip_id', '=', active_id)]</field>
+    </record>
+    <record id="alfa_investor_funding_action_from_wip" model="ir.actions.act_window">
+        <field name="name">Funding Transactions</field>
+        <field name="res_model">alfa.investor.funding</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'default_wip_id': active_id}</field>
+        <field name="domain">[('wip_id', '=', active_id)]</field>
+    </record>
+    <record id="alfa_customer_payment_action_from_wip" model="ir.actions.act_window">
+        <field name="name">Customer Payments</field>
+        <field name="res_model">alfa.customer.payment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'default_wip_id': active_id}</field>
+        <field name="domain">[('wip_id', '=', active_id)]</field>
+    </record>
+
+    <record id="alfa_job_quotation_chatter_view_form" model="ir.ui.view">
+        <field name="name">alfa.job.quotation.chatter.form</field>
+        <field name="model">alfa.job.quotation</field>
+        <field name="arch" type="xml">
+            <form string="Quotation">
+                <header>
+                    <button name="action_send" type="object" string="Mark as Sent" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <button name="action_approve" type="object" string="Approve" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'sent')]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,sent,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(alfa_job_wip_action_from_quotation)d" type="action" class="oe_stat_button" icon="fa-star" attrs="{'invisible': [('job_order_count', '=', 0)]}">
+                            <field string="Job Order" name="job_order_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" attrs="{'readonly': [('state', 'in', ['approved', 'cancel'])]}"/>
+                            <field name="service_id" attrs="{'readonly': [('state', 'in', ['approved', 'cancel'])]}"/>
+                        </group>
+                        <group>
+                            <field name="quantity" attrs="{'readonly': [('state', 'in', ['approved', 'cancel'])]}"/>
+                            <field name="cost" attrs="{'readonly': [('state', 'in', ['approved', 'cancel'])]}"/>
+                        </group>
+                    </group>
+                    <label for="description"/>
+                    <field name="description" attrs="{'readonly': [('state', 'in', ['approved', 'cancel'])]}"/>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="alfa_job_quotation_chatter_view_tree" model="ir.ui.view">
+        <field name="name">alfa.job.quotation.chatter.tree</field>
+        <field name="model">alfa.job.quotation</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="service_id"/>
+                <field name="approved_cost" string="Cost" sum="Total Approved Cost"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+    <record id="alfa_job_quotation_chatter_action" model="ir.actions.act_window">
+        <field name="name">Quotations</field>
+        <field name="res_model">alfa.job.quotation</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="alfa_job_wip_chatter_view_tree" model="ir.ui.view">
+        <field name="name">alfa.job.wip.chatter.tree</field>
+        <field name="model">alfa.job.wip</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="job_name"/>
+                <field name="partner_id"/>
+                <field name="driver_id"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="alfa_job_wip_chatter_view_form" model="ir.ui.view">
+        <field name="name">alfa.job.wip.chatter.form</field>
+        <field name="model">alfa.job.wip</field>
+        <field name="arch" type="xml">
+            <form string="Job Order">
+                <header>
+                    <button name="action_start_job" string="Start Job" type="object" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <button name="action_finish_job" string="Finish Job" type="object" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'in_progress')]}"/>
+                    <button name="%(investment_tracking_chatter.action_report_job_order)d" string="Print Report" type="action" class="btn-primary" attrs="{'invisible': [('state', '!=', 'done')]}"/>
+                    <button name="action_reset_to_draft" string="Reset to Draft" type="object" attrs="{'invisible': [('state', 'not in', ['in_progress', 'done'])]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_delivery_orders" type="object" class="oe_stat_button" icon="fa-truck">
+                            <field string="Delivery" name="delivery_order_count" widget="statinfo"/>
+                        </button>
+                        <button name="%(alfa_investor_funding_action_from_wip)d" type="action" class="oe_stat_button" icon="fa-money">
+                            <field string="Funding" name="funding_count" widget="statinfo"/>
+                        </button>
+                        <button name="%(alfa_vendor_bill_chatter_action_from_wip)d" type="action" class="oe_stat_button" icon="fa-shopping-cart">
+                            <field string="Bills" name="bill_count" widget="statinfo"/>
+                        </button>
+                        <button name="%(alfa_customer_payment_action_from_wip)d" type="action" class="oe_stat_button" icon="fa-user">
+                            <field string="Customer Payments" name="payment_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="job_name"/></h1>
+                    </div>
+                    <group>
+                        <field name="driver_id"/>
+                        <field name="partner_id" readonly="1"/>
+                        <field name="quotation_id" readonly="1"/>
+                        <field name="funding_goal"/>
+                        <field name="funding_amount"/>
+                        <field name="total_payment_amount"/>
+                        <field name="total_bill_amount"/>
+                    </group>
+                    <label for="project_description"/>
+                    <field name="project_description"/>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="alfa_job_wip_chatter_action" model="ir.actions.act_window">
+        <field name="name">Job Orders</field>
+        <field name="res_model">alfa.job.wip</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="alfa_delivery_order_view_tree" model="ir.ui.view">
+        <field name="name">alfa.delivery.order.tree</field>
+        <field name="model">alfa.delivery.order</field>
+        <field name="arch" type="xml">
+            <tree string="My Deliveries">
+                <field name="name"/>
+                <field name="job_name"/>
+                <field name="partner_id"/>
+                <field name="delivery_state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="alfa_delivery_order_view_form" model="ir.ui.view">
+        <field name="name">alfa.delivery.order.form</field>
+        <field name="model">alfa.delivery.order</field>
+        <field name="arch" type="xml">
+            <form string="Delivery Order">
+                <header>
+                    <button name="action_start_transit" string="Start Delivery" type="object" class="oe_highlight" attrs="{'invisible': [('delivery_state', '!=', 'ready')]}"/>
+                    <button name="action_mark_delivered" string="Mark as Delivered" type="object" class="oe_highlight" attrs="{'invisible': [('delivery_state', '!=', 'in_transit')]}"/>
+                    <button name="action_mark_failed" string="Delivery Failed" type="object" attrs="{'invisible': [('delivery_state', '!=', 'in_transit')]}"/>
+                    <field name="delivery_state" widget="statusbar" statusbar_visible="ready,in_transit,delivered"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name" readonly="1"/>
+                        <field name="job_name" readonly="1"/>
+                        <field name="partner_id" readonly="1"/>
+                        <field name="driver_id" options="{'no_open': True, 'no_create': True}"/>
+                    </group>
+                </sheet>
+                 <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    
+    <record id="alfa_delivery_order_action" model="ir.actions.act_window">
+        <field name="name">My Deliveries</field>
+        <field name="res_model">alfa.delivery.order</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    
+    <record id="alfa_customer_payment_view_tree" model="ir.ui.view">
+        <field name="name">alfa.customer.payment.tree</field>
+        <field name="model">alfa.customer.payment</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="wip_id"/>
+                <field name="job_name"/>
+                <field name="partner_id"/>
+                <field name="payment_date"/>
+                <field name="amount"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+    <record id="alfa_customer_payment_view_form" model="ir.ui.view">
+        <field name="name">alfa.customer.payment.form</field>
+        <field name="model">alfa.customer.payment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mark_as_paid" type="object" string="Mark as Paid" class="oe_highlight" attrs="{'invisible': [('state', '=', 'paid')]}"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" attrs="{'invisible': [('state', '=', 'draft')]}"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name" readonly="1"/>
+                        <field name="wip_id" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                        <field name="job_name"/>
+                        <field name="partner_id" readonly="1"/>
+                        <field name="payment_date"/>
+                        <field name="amount" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                        <field name="transfer_proof" widget="image" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                    </group>
+                    <label for="detail"/>
+                    <field name="detail" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="alfa_customer_payment_action" model="ir.actions.act_window">
+        <field name="name">Customer Payments</field>
+        <field name="res_model">alfa.customer.payment</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="alfa_vendor_bill_chatter_view_tree" model="ir.ui.view">
+        <field name="name">alfa.vendor.bill.chatter.tree</field>
+        <field name="model">alfa.project.vendor.bill</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="wip_id"/>
+                <field name="job_name"/>
+                <field name="partner_id"/>
+                <field name="date"/>
+                <field name="amount"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+    <record id="alfa_vendor_bill_chatter_view_form" model="ir.ui.view">
+        <field name="name">alfa.vendor.bill.chatter.form</field>
+        <field name="model">alfa.project.vendor.bill</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mark_as_paid" type="object" string="Mark as Paid" class="oe_highlight" attrs="{'invisible': [('state', '=', 'paid')]}"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" attrs="{'invisible': [('state', '=', 'draft')]}"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name" readonly="1"/>
+                        <field name="wip_id" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                        <field name="job_name"/>
+                        <field name="partner_id" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                        <field name="date" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                        <field name="amount" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                        <field name="payment_proof" widget="image" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                    </group>
+                    <label for="detail"/>
+                    <field name="detail" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="alfa_vendor_bill_chatter_action" model="ir.actions.act_window">
+        <field name="name">Vendor Bills</field>
+        <field name="res_model">alfa.project.vendor.bill</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="alfa_investor_funding_view_tree" model="ir.ui.view">
+        <field name="name">alfa.investor.funding.tree</field>
+        <field name="model">alfa.investor.funding</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="wip_id"/>
+                <field name="job_name"/>
+                <field name="investor_id"/>
+                <field name="amount"/>
+                <field name="transaction_date"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+    <record id="alfa_investor_funding_view_form" model="ir.ui.view">
+        <field name="name">alfa.investor.funding.form</field>
+        <field name="model">alfa.investor.funding</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mark_as_paid" type="object" string="Mark as Paid" class="oe_highlight" attrs="{'invisible': [('state', '=', 'paid')]}"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" attrs="{'invisible': [('state', '=', 'draft')]}"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name" readonly="1"/>
+                        <field name="wip_id" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                        <field name="job_name"/>
+                        <field name="investor_id" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                        <field name="amount" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                        <field name="transaction_date" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                        <field name="payment_proof" widget="image" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                    </group>
+                    <label for="detail"/>
+                    <field name="detail" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="alfa_investor_funding_action" model="ir.actions.act_window">
+        <field name="name">Funding Transactions</field>
+        <field name="res_model">alfa.investor.funding</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <record id="alfa_customer_action" model="ir.actions.act_window">
+    <field name="name">Customers</field>
+    <field name="res_model">res.partner</field>
+    <field name="view_mode">tree,form</field>
+    <field name="domain" eval="[('category_id', 'in', [ref('investment_tracking_chatter.res_partner_category_customer')])]"/>
+    <field name="context" eval="{'default_category_id': [(4, ref('investment_tracking_chatter.res_partner_category_customer'))]}"/>
+    <field name="help" type="html">
+        <p class="o_view_nocontent_smiling_face">
+            Create a new customer.
+        </p>
+    </field>
+</record>
+<record id="alfa_investor_action" model="ir.actions.act_window">
+    <field name="name">Investors</field>
+    <field name="res_model">res.partner</field>
+    <field name="view_mode">tree,form</field>
+    <field name="domain" eval="[('user_ids.groups_id', 'in', [ref('investment_tracking_chatter.group_investment_investor')])]"/>
+    <field name="context" eval="{}"/>
+    <field name="help" type="html">
+        <p class="o_view_nocontent_smiling_face">
+            Create a new investor.
+        </p>
+    </field>
+</record>
+<record id="alfa_vendor_action" model="ir.actions.act_window">
+    <field name="name">Vendors</field>
+    <field name="res_model">res.partner</field>
+    <field name="view_mode">tree,form</field>
+    <field name="domain" eval="[('category_id', 'in', [ref('investment_tracking_chatter.res_partner_category_vendor')])]"/>
+    <field name="context" eval="{'default_category_id': [(4, ref('investment_tracking_chatter.res_partner_category_vendor'))]}"/>
+    <field name="help" type="html">
+        <p class="o_view_nocontent_smiling_face">
+            Create a new vendor.
+        </p>
+    </field>
+    </record>
+
+    <menuitem id="alfa_chatter_menu_root" 
+              name="Investment Tracking" 
+              web_icon="investment_tracking_chatter,static/description/icon.png"
+              sequence="11" 
+              groups="investment_tracking_chatter.group_investment_investor,investment_tracking_chatter.group_investment_driver"/>
+
+    <menuitem id="alfa_chatter_delivery_menu"
+              name="My Deliveries"
+              parent="alfa_chatter_menu_root"
+              action="alfa_delivery_order_action"
+              sequence="5"
+              groups="investment_tracking_chatter.group_investment_driver"/>
+
+    <menuitem id="alfa_chatter_quotation_menu" 
+              name="Quotations" 
+              parent="alfa_chatter_menu_root" 
+              action="alfa_job_quotation_chatter_action" 
+              sequence="10" 
+              groups="investment_tracking_chatter.group_investment_alfa"/>
+
+    <menuitem id="alfa_chatter_wip_menu" 
+              name="Job Orders" 
+              parent="alfa_chatter_menu_root" 
+              action="alfa_job_wip_chatter_action" 
+              sequence="20" 
+              groups="investment_tracking_chatter.group_investment_investor"/>
+    
+    <menuitem id="alfa_chatter_funding_menu" 
+              name="Funding" 
+              parent="alfa_chatter_menu_root" 
+              action="alfa_investor_funding_action" 
+              sequence="25" 
+              groups="investment_tracking_chatter.group_investment_master"/>
+    <menuitem id="alfa_chatter_payment_menu" 
+              name="Customer Payments" 
+              parent="alfa_chatter_menu_root" 
+              action="alfa_customer_payment_action" 
+              sequence="35" 
+              groups="investment_tracking_chatter.group_investment_master"/>
+    <menuitem id="alfa_chatter_bill_menu" 
+              name="Vendor Bills" 
+              parent="alfa_chatter_menu_root" 
+              action="alfa_vendor_bill_chatter_action" 
+              sequence="40" 
+              groups="investment_tracking_chatter.group_investment_master"/>
+    <menuitem id="alfa_chatter_config_menu" 
+              name="Configuration" 
+              parent="alfa_chatter_menu_root" 
+              sequence="100" 
+              groups="investment_tracking_chatter.group_investment_master"/>
+    <menuitem id="alfa_chatter_service_menu" 
+              name="Services" 
+              parent="alfa_chatter_config_menu" 
+              action="alfa_job_service_chatter_action" 
+              sequence="10"/>
+    <menuitem id="alfa_chatter_customer_menu"
+              name="Customers"
+              parent="alfa_chatter_config_menu"
+              action="alfa_customer_action"
+              sequence="20"/>
+    <menuitem id="alfa_chatter_investor_menu"
+              name="Investors"
+              parent="alfa_chatter_config_menu"
+              action="alfa_investor_action"
+              sequence="30"/>
+    <menuitem id="alfa_chatter_vendor_menu"
+              name="Vendors"
+              parent="alfa_chatter_config_menu"
+              action="alfa_vendor_action"
+              sequence="40"/>
+
+</odoo>

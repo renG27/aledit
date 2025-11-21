@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="template_alfa_quotation_doc">
+        <t t-call="web.html_container">
+            <t t="docs" t-value="docs.with_context(lang=docs.env.user.lang)"/>
+            <t t-foreach="docs" t-as="doc">
+                <div class="article">
+                    
+                    <style type="text/css">
+                        .q-meta td{ padding:2px 0 !important; }
+                        .text-end{ text-align:right; }
+                        .text-center{ text-align:center; }
+                        
+                        .table-bordered th, .table-bordered td {
+                            border: 1px solid #dee2e6 !important;
+                            padding: 4px 8px;
+                        }
+
+                        .q-header-colored th {
+                            background-color: #F0F0F0;
+                            color: #000000;
+                            font-weight: bold;
+                        }
+                        .q-footer-total td {
+                            background-color: #FAFAFA;
+                            font-weight: bold;
+                        }
+                    </style>
+
+                    <div class="page" style="font-size:12px;">
+                        <div class="text-center" style="margin-top:2px; margin-bottom:8px;">
+                            <h4 style="margin:0;"><strong>PENAWARAN HARGA</strong></h4>
+                        </div>
+
+                        <table style="width: 100%;" class="table table-borderless mb-2">
+                            <tr>
+                                <td style="width: 50%; vertical-align: top;">
+                                    <table class="table table-sm table-borderless q-meta" style="margin:0;">
+                                        <tr>
+                                            <td style="width:22%;"><strong>TO:</strong></td>
+                                            <td><span t-field="doc.partner_id.name"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>ATTN:</strong></td>
+                                            <td><span t-field="doc.attn_ids.name"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>CC:</strong></td>
+                                            <td><span t-esc="', '.join(doc.cc_ids.mapped('name'))"/></td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td style="width: 50%; vertical-align: top;">
+                                    <table class="table table-sm table-borderless q-meta" style="margin:0 0 0 auto; width:auto;">
+                                        <tr>
+                                            <td style="width:38%;"><strong>NO:</strong></td>
+                                            <td class="text-end"><span t-field="doc.name"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>DATE:</strong></td>
+                                            <td class="text-end">
+                                                <span t-field="doc.create_date" t-options='{"widget":"date"}'/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <p style="margin:0 0 4px 0;">
+                            <strong>SUBJECT: <span t-field="doc.subject"/></strong>
+                        </p>
+                        <p style="margin:0;">
+                            Sehubungan dengan pengiriman barang-barang maka berikut kami berikan penawaran harga terbaik kami:
+                        </p>
+                        
+                        <table class="table table-sm table-bordered" style="margin-top:12px; width:100%; border-collapse:collapse;">
+                            <thead class="text-center q-header-colored">
+                                <tr>
+                                    <th style="width:6%;">NO</th>
+                                    <th>TUJUAN</th>
+                                    <th style="width:25%;">DOOR TO DOOR</th>
+                                    <th style="width:20%;">ESTIMASI WAKTU</th>
+                                    <th>KETERANGAN</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="i" t-value="1"/>
+                                <tr t-foreach="doc.quotation_line_ids" t-as="line">
+                                    <td class="text-center"><t t-esc="i"/><t t-set="i" t-value="i + 1"/></td>
+                                    <td><span t-field="line.tujuan"/></td>
+                                    <td class="text-end">
+                                        <span t-field="line.price"
+                                            t-options='{"widget":"monetary","display_currency": doc.env.company.currency_id}'/>
+                                    </td>
+                                    <td class="text-center"><span t-field="line.estimasi_waktu"/></td>
+                                    <td><span t-field="line.keterangan"/></td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr class="q-footer-total">
+                                    <td colspan="2" class="text-end"><strong>Total harga yang ditawarkan</strong></td>
+                                    <td class="text-end">
+                                        <strong>
+                                        <span t-field="doc.total_amount"
+                                                t-options='{"widget":"monetary","display_currency": doc.env.company.currency_id}'/>
+                                        </strong>
+                                    </td>
+                                    <td colspan="2"></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                        <table style="width: 100%; margin-top:12px;" class="table table-borderless">
+                            <tr>
+                                <td class="text-center" style="width: 50%;">
+                                    Hormat Kami,<br/><br/><br/><br/>
+                                    <strong><u>(<span t-esc="doc.signer_name"/>)</u></strong><br/>
+                                    <span t-esc="doc.signer_position"/>
+                                </td>
+                                <td class="text-center" style="width: 50%;">
+                                    Menyetujui,<br/><br/><br/><br/>
+                                    <strong><u>(___________________)</u></strong>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <div style="margin-top:18px; font-size:10px;">
+                            <strong>Keterangan:</strong>
+                            <p style="white-space:pre-line; margin:4px 0 0 0;">
+                                <span t-field="doc.notes"/>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

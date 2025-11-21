@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="paperformat_alfa_quotation" model="report.paperformat">
+          <field name="name">Quotation A4 Portrait</field>
+          <field name="default" eval="False"/>
+          <field name="format">A4</field>
+          <field name="page_height">0</field>
+          <field name="page_width">0</field>
+          <field name="orientation">Portrait</field>
+          <field name="margin_top">10</field>
+          <field name="margin_bottom">80</field>
+          <field name="margin_left">15</field>
+          <field name="margin_right">15</field>
+          <field name="header_line" eval="False"/>
+          <field name="header_spacing">35</field>
+          <field name="dpi">90</field>
+        </record>
+
+        <record id="action_alfa_quotation_print" model="ir.actions.report">
+            <field name="name">Job Quotation</field>
+            <field name="model">alfa.job.quotation</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">investment_tracking_chatter.template_alfa_quotation_doc</field>
+            <field name="report_file">investment_tracking_chatter.template_alfa_quotation_doc</field>
+            <field name="paperformat_id" ref="paperformat_alfa_quotation"/>
+            <field name="binding_model_id" ref="model_alfa_job_quotation"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

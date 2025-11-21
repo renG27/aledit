@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="alfa_chatter_menu_root"
+              name="Investment Tracking"
+              web_icon="investment_tracking_chatter,static/description/icon.png"
+              sequence="11"
+              groups="investment_tracking_chatter.group_investment_investor,investment_tracking_chatter.group_investment_driver"/>
+
+    <menuitem id="alfa_chatter_delivery_menu"
+              name="My Deliveries"
+              parent="alfa_chatter_menu_root"
+              action="alfa_delivery_order_action"
+              sequence="5"
+              groups="investment_tracking_chatter.group_investment_driver"/>
+
+    <menuitem id="alfa_chatter_quotation_menu"
+              name="Quotations"
+              parent="alfa_chatter_menu_root"
+              action="alfa_job_quotation_chatter_action"
+              sequence="10"
+              groups="investment_tracking_chatter.group_investment_alfa"/>
+              
+    <menuitem id="alfa_chatter_wip_menu"
+              name="Job Orders"
+              parent="alfa_chatter_menu_root"
+              action="alfa_job_wip_chatter_action"
+              sequence="20"
+              groups="investment_tracking_chatter.group_investment_investor"/>
+
+    <menuitem id="alfa_chatter_invoice_menu"
+          name="Customer Invoices"
+          parent="alfa_chatter_menu_root"
+          action="alfa_customer_invoice_action"
+          sequence="22"
+          groups="investment_tracking_chatter.group_investment_alfa"/>
+
+    <menuitem id="alfa_chatter_funding_menu"
+              name="Funding"
+              parent="alfa_chatter_menu_root"
+              action="alfa_investor_funding_action"
+              sequence="25"
+              groups="investment_tracking_chatter.group_investment_master"/>
+
+    <menuitem id="alfa_chatter_payment_menu"
+              name="Customer Payments"
+              parent="alfa_chatter_menu_root"
+              action="alfa_customer_payment_action"
+              sequence="35"
+              groups="investment_tracking_chatter.group_investment_master"/>
+
+    <menuitem id="alfa_chatter_bill_menu"
+              name="Vendor Bills"
+              parent="alfa_chatter_menu_root"
+              action="alfa_vendor_bill_chatter_action"
+              sequence="40"
+              groups="investment_tracking_chatter.group_investment_master"/>
+
+    <menuitem id="alfa_chatter_config_menu"
+              name="Configuration"
+              parent="alfa_chatter_menu_root"
+              sequence="100"
+              groups="investment_tracking_chatter.group_investment_master"/>
+
+    <menuitem id="alfa_chatter_service_menu"
+              name="Services"
+              parent="alfa_chatter_config_menu"
+              action="alfa_job_service_chatter_action"
+              sequence="10"/>
+
+    <menuitem id="alfa_chatter_funding_category_menu"
+              name="Funding Categories"
+              parent="alfa_chatter_config_menu"
+              action="alfa_funding_category_action"
+              sequence="15"/>
+
+    <menuitem id="alfa_chatter_customer_menu"
+              name="Customers"
+              parent="alfa_chatter_config_menu"
+              action="alfa_customer_action"
+              sequence="20"/>
+
+    <menuitem id="alfa_chatter_investor_menu"
+              name="Investors"
+              parent="alfa_chatter_config_menu"
+              action="alfa_investor_action"
+              sequence="30"/>
+
+    <menuitem id="alfa_chatter_vendor_menu"
+              name="Vendors"
+              parent="alfa_chatter_config_menu"
+              action="alfa_vendor_action"
+              sequence="40"/>
+              
+    <menuitem id="alfa_chatter_driver_menu"
+              name="Drivers"
+              parent="alfa_chatter_config_menu"
+              action="alfa_driver_action"
+              sequence="50"/>
+
+</odoo>

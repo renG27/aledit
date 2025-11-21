@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="paperformat_alfa_invoice_final" model="report.paperformat">
+          <field name="name">Alfa Invoice A4 Final</field>
+          <field name="format">A4</field>
+          <field name="orientation">Portrait</field>
+          <field name="margin_top">10</field>
+          <field name="margin_bottom">20</field>
+          <field name="margin_left">15</field>
+          <field name="margin_right">15</field>
+          <field name="header_line" eval="False"/>
+          <field name="header_spacing">35</field>
+          <field name="dpi">90</field>
+        </record>
+
+        <record id="action_alfa_customer_invoice_print" model="ir.actions.report">
+            <field name="name">Customer Invoice (Final)</field>
+            <field name="model">alfa.customer.invoice</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">investment_tracking_chatter.template_alfa_invoice_final</field>
+            <field name="report_file">investment_tracking_chatter.template_alfa_invoice_final</field>
+            <field name="paperformat_id" ref="paperformat_alfa_invoice_final"/>
+            <field name="print_report_name">'Invoice - %s' % (object.name or 'INV')</field>
+            <field name="binding_model_id" ref="model_alfa_customer_invoice"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

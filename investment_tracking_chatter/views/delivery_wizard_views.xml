@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_delivery_start_wizard_form" model="ir.ui.view">
+        <field name="name">alfa.delivery.start.wizard.form</field>
+        <field name="model">alfa.delivery.start.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Start Delivery Confirmation">
+                <group>
+                    <field name="delivery_order_id" readonly="1"/>
+                    <field name="surat_jalan_attachment"/>
+                </group>
+                <div class="alert alert-info" role="alert">
+                    <i class="fa fa-info-circle mr-2"/>
+                    Unggah file Surat Jalan yang sudah dicetak dan ditandatangani sebelum memulai pengiriman.
+                </div>
+                <footer>
+                    <button name="action_confirm_start" string="Konfirmasi &amp; Mulai" type="object" class="oe_highlight"/>
+                    <button string="Batal" class="btn btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_delivery_finish_wizard_form" model="ir.ui.view">
+        <field name="name">alfa.delivery.finish.wizard.form</field>
+        <field name="model">alfa.delivery.finish.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Mark as Delivered">
+                <group>
+                    <field name="delivery_order_id" readonly="1"/>
+                    <field name="delivery_proof_photo" widget="image" class="oe_avatar"/>
+                </group>
+                <footer>
+                    <button name="action_confirm_finish" string="Selesaikan Pengiriman" type="object" class="oe_highlight"/>
+                    <button string="Batal" class="btn btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

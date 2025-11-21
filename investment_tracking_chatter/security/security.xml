@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="module_category_investment_tracking" model="ir.module.category">
+            <field name="name">Investment Tracking</field>
+            <field name="description">User access levels for Investment Tracking module</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="group_investment_driver" model="res.groups">
+            <field name="name">Driver</field>
+            <field name="category_id" ref="module_category_investment_tracking"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Grup untuk driver yang melakukan pengiriman.</field>
+        </record>
+
+        <record id="group_investment_investor" model="res.groups">
+            <field name="name">Investor</field>
+            <field name="category_id" ref="module_category_investment_tracking"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Grup untuk investor (read-only).</field>
+        </record>
+
+        <record id="group_investment_alfa" model="res.groups">
+            <field name="name">Alfa Staff / Manager</field>
+            <field name="category_id" ref="module_category_investment_tracking"/>
+            <field name="implied_ids" eval="[(4, ref('group_investment_investor'))]"/>
+            <field name="comment">Grup untuk staf internal Alfa (manager).</field>
+        </record>
+
+        <record id="group_investment_master" model="res.groups">
+            <field name="name">Administrator / Master</field>
+            <field name="category_id" ref="module_category_investment_tracking"/>
+            <field name="implied_ids" eval="[(4, ref('group_investment_alfa'))]"/>
+            <field name="comment">Grup untuk admin/owner (full access).</field>
+        </record>
+
+    </data>
+</odoo>

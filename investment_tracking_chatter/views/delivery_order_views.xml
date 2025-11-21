@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="alfa_delivery_order_view_tree" model="ir.ui.view">
+        <field name="name">alfa.delivery.order.tree</field>
+        <field name="model">alfa.delivery.order</field>
+        <field name="arch" type="xml">
+            <tree string="My Deliveries" create="true">
+                <field name="job_name"/>
+                <field name="partner_id"/>
+                <field name="driver_id"/>
+                <field name="delivery_state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="alfa_delivery_order_view_form" model="ir.ui.view">
+        <field name="name">alfa.delivery.order.form</field>
+        <field name="model">alfa.delivery.order</field>
+        <field name="arch" type="xml">
+            <form string="Delivery Order">
+                <header>
+                    <button name="action_confirm_and_generate_number" string="Confirm &amp; Generate Number" type="object" class="oe_highlight" 
+                            attrs="{'invisible': [('name', '!=', 'New')]}"/>
+                            
+                    <button name="action_start_transit" string="Start Delivery" type="object" class="oe_highlight" 
+                            attrs="{'invisible': ['|', ('delivery_state', '!=', 'ready'), ('name', '=', 'New')]}"/>
+                    
+                    <button name="action_mark_delivered" string="Mark as Delivered" type="object" class="oe_highlight" 
+                            attrs="{'invisible': [('delivery_state', '!=', 'in_transit')]}"/>
+                    
+                    <field name="delivery_state" widget="statusbar" statusbar_visible="draft,ready,in_transit,delivered"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_surat_jalan" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Surat Jalan</span>
+                            </div>
+                        </button>
+                        <button name="action_view_related_bills" type="object" class="oe_stat_button" icon="fa-pencil-square-o">
+                            <field string="Vendor Bills" name="bill_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="wip_id"/>
+                            <field name="job_name"/>
+                            <field name="driver_id" attrs="{'readonly': [('delivery_state', '!=', 'draft')]}"/>
+                            <field name="partner_id" string="Customer"/>
+                        </group>
+                        <group>
+                            <field name="start_delivery_time" readonly="1" attrs="{'invisible': [('start_delivery_time', '=', False)]}"/>
+                            <field name="delivered_time" readonly="1" attrs="{'invisible': [('delivered_time', '=', False)]}"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Surat Jalan" attrs="{'invisible': [('surat_jalan_attachment', '=', False)]}">
+                            <group>
+                                <field name="surat_jalan_attachment" widget="image" nolabel="1"/>
+                            </group>
+                        </page>
+                        <page string="Proof of Delivery" attrs="{'invisible': [('delivery_proof_photo', '=', False)]}">
+                            <group>
+                                <field name="delivery_proof_photo" widget="image" nolabel="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                    </sheet>
+                <div class="oe_chatter">
+                      <field name="message_follower_ids"/>
+                      <field name="activity_ids"/>
+                      <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="alfa_delivery_order_action" model="ir.actions.act_window">
+        <field name="name">My Deliveries</field>
+        <field name="res_model">alfa.delivery.order</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

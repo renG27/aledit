@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="alfa_investor_funding_view_tree" model="ir.ui.view">
+        <field name="name">alfa.investor.funding.tree</field>
+        <field name="model">alfa.investor.funding</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="wip_id"/>
+                <field name="job_name"/>
+                <field name="investor_id"/>
+                <field name="amount"/>
+                <field name="transaction_date"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="alfa_investor_funding_view_form" model="ir.ui.view">
+        <field name="name">alfa.investor.funding.form</field>
+        <field name="model">alfa.investor.funding</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mark_as_paid" type="object" string="Mark as Paid" class="oe_highlight" attrs="{'invisible': [('state', '=', 'paid')]}"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" attrs="{'invisible': [('state', '=', 'draft')]}"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name" readonly="1"/>
+                        <field name="wip_id" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                        <field name="job_name"/>
+                        <field name="investor_id" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                        <field name="amount" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                        <field name="transaction_date" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                        <field name="payment_proof" widget="image" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                    </group>
+                    <label for="detail"/>
+                    <field name="detail" attrs="{'readonly': [('state', '=', 'paid')]}"/>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="alfa_investor_funding_action" model="ir.actions.act_window">
+        <field name="name">Funding Transactions</field>
+        <field name="res_model">alfa.investor.funding</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="alfa_investor_funding_action_from_wip" model="ir.actions.act_window">
+        <field name="name">Funding Transactions</field>
+        <field name="res_model">alfa.investor.funding</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'default_wip_id': active_id}</field>
+        <field name="domain">[('wip_id', '=', active_id)]</field>
+    </record>
+
+</odoo>

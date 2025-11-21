@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="delivery_order_driver_rule" model="ir.rule">
+            <field name="name">Driver can only see their own delivery orders</field>
+            <field name="model_id" ref="model_alfa_delivery_order"/>
+            <field name="groups" eval="[(4, ref('group_investment_driver'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+            <field name="domain_force">[('driver_id', '=', user.id)]</field>
+        </record>
+
+        <record id="job_order_investor_rule" model="ir.rule">
+            <field name="name">Investor can only see their own funded jobs</field>
+            <field name="model_id" ref="model_alfa_job_wip"/>
+            <field name="groups" eval="[(4, ref('group_investment_investor'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="domain_force">['|', ('funding_ids.investor_id', '=', user.partner_id.id), ('partner_id', '=', user.partner_id.id)]</field>
+        </record>
+
+        <record id="job_order_manager_rule" model="ir.rule">
+            <field name="name">Managers can see all jobs</field>
+            <field name="model_id" ref="model_alfa_job_wip"/>
+            <field name="groups" eval="[(4, ref('group_investment_alfa'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <record id="surat_jalan_investor_rule" model="ir.rule">
+            <field name="name">Investor can only see Surat Jalan from their funded jobs</field>
+            <field name="model_id" ref="model_alfa_surat_jalan"/>
+            <field name="groups" eval="[(4, ref('group_investment_investor'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+            <field name="domain_force">[('wip_id.funding_ids.investor_id', '=', user.partner_id.id)]</field>
+        </record>
+
+        <record id="surat_jalan_manager_rule" model="ir.rule">
+            <field name="name">Managers can see all Surat Jalan</field>
+            <field name="model_id" ref="model_alfa_surat_jalan"/>
+            <field name="groups" eval="[(4, ref('group_investment_alfa'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+    </data>
+</odoo>

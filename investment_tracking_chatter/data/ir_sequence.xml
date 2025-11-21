@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_alfa_job_quotation_chatter" model="ir.sequence">
+            <field name="name">Alfa Job Quotation (Chatter)</field>
+            <field name="code">alfa.job.quotation.chatter</field>
+            <field name="prefix">ALF-QUO/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_alfa_job_wip_chatter" model="ir.sequence">
+            <field name="name">Alfa Job Order (Chatter)</field>
+            <field name="code">alfa.job.wip.chatter</field>
+            <field name="prefix">ALF-JOB/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_alfa_investor_funding" model="ir.sequence">
+            <field name="name">Alfa Investor Funding</field>
+            <field name="code">alfa.investor.funding</field>
+            <field name="prefix">ALF-FUND/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_alfa_project_vendor_bill" model="ir.sequence">
+            <field name="name">Alfa Vendor Bill</field>
+            <field name="code">alfa.project.vendor.bill</field>
+            <field name="prefix">ALF-BILL/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_alfa_customer_payment" model="ir.sequence">
+            <field name="name">Alfa Customer Payment</field>
+            <field name="code">alfa.customer.payment</field>
+            <field name="prefix">ALF-PAY/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_alfa_customer_invoice" model="ir.sequence">
+            <field name="name">Customer Invoice Sequence</field>
+            <field name="code">alfa.customer.invoice</field>
+            <field name="prefix">ALF-INV/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_alfa_delivery_order" model="ir.sequence">
+            <field name="name">Delivery Order / Surat Jalan</field>
+            <field name="code">alfa.delivery.order</field>
+            <field name="prefix">ALF-DO/%(year)s/%(month)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_surat_jalan_global" model="ir.sequence">
+            <field name="name">Surat Jalan Global Counter</field>
+            <field name="code">alfa.surat.jalan.global</field>
+            <field name="prefix"></field> <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

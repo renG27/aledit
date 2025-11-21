@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="paperformat_alfa_job_order" model="report.paperformat">
+          <field name="name">Job Order A4</field>
+          <field name="format">A4</field>
+          <field name="orientation">Portrait</field>
+          <field name="margin_top">10</field>
+          <field name="margin_bottom">23</field>
+          <field name="margin_left">7</field>
+          <field name="margin_right">7</field>
+          <field name="header_line" eval="False"/>
+          <field name="header_spacing">35</field>
+          <field name="dpi">90</field>
+        </record>
+        
+        <record id="action_alfa_job_order_print" model="ir.actions.report">
+            <field name="name">Job Order Report</field>
+            <field name="model">alfa.job.wip</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">investment_tracking_chatter.template_alfa_job_order_doc</field>
+            <field name="report_file">investment_tracking_chatter.template_alfa_job_order_doc</field>
+            <field name="paperformat_id" ref="paperformat_alfa_job_order"/>
+            <field name="binding_model_id" ref="model_alfa_job_wip"/>
+            <field name="binding_type">action</field>
+        </record>
+    </data>
+</odoo>

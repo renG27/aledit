@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="alfa_job_wip_chatter_view_tree" model="ir.ui.view">
+        <field name="name">alfa.job.wip.chatter.tree</field>
+        <field name="model">alfa.job.wip</field>
+        <field name="arch" type="xml">
+            <tree create="false">
+                <field name="name"/>
+                <field name="job_name"/>
+                <field name="partner_id"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="alfa_job_wip_chatter_view_form" model="ir.ui.view">
+        <field name="name">alfa.job.wip.chatter.form</field>
+        <field name="model">alfa.job.wip</field>
+        <field name="arch" type="xml">
+            <form string="Job Order">
+                <header>
+                    <button name="action_start_job" string="Start Job" type="object" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <button name="action_finish_job" string="Finish Job" type="object" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'in_progress')]}"/>
+                    <button name="%(investment_tracking_chatter.action_alfa_job_order_print)d" string="Print Report" type="action" class="btn-primary" attrs="{'invisible': [('state', '!=', 'done')]}"/>
+                    <button name="action_reset_to_draft" string="Reset to Draft" type="object" attrs="{'invisible': [('state', 'not in', ['in_progress', 'done'])]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_surat_jalan" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                            <field string="Surat Jalan" name="surat_jalan_count" widget="statinfo"/>
+                        </button>
+                        <button name="action_view_delivery_orders" type="object" class="oe_stat_button" icon="fa-truck">
+                            <field string="Delivery" name="delivery_order_count" widget="statinfo"/>
+                        </button>
+                        <button name="%(investment_tracking_chatter.alfa_investor_funding_action_from_wip)d" type="action" class="oe_stat_button" icon="fa-money">
+                            <field string="Funding" name="funding_count" widget="statinfo"/>
+                        </button>
+                        <button name="%(investment_tracking_chatter.alfa_vendor_bill_chatter_action_from_wip)d" type="action" class="oe_stat_button" icon="fa-shopping-cart">
+                            <field string="Bills" name="bill_count" widget="statinfo"/>
+                        </button>
+                        <button name="action_view_invoices" type="object" class="oe_stat_button" icon="fa-pencil-square-o">
+                            <field string="Invoices" name="invoice_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="job_name"/></h1>
+                    </div>
+                    <group>
+                        <field name="partner_id" readonly="1"/>
+                        <field name="quotation_id" readonly="1"/>
+                        <field name="funding_goal"/>
+                        <field name="funding_amount"/>
+                        <field name="total_bill_amount"/>
+                        <field name="total_paid_invoice_amount"/>
+                    </group>
+                    <notebook>
+                        <page string="Project Description">
+                            <field name="project_description" nolabel="1"/>
+                        </page>
+                        <page string="Delivery Orders">
+                            <field name="delivery_order_ids" readonly="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="driver_id"/>
+                                    <field name="delivery_state"/>
+                                    <field name="start_delivery_time"/>
+                                    <field name="delivered_time"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="alfa_job_wip_chatter_action" model="ir.actions.act_window">
+        <field name="name">Job Orders</field>
+        <field name="res_model">alfa.job.wip</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="alfa_job_wip_action_from_quotation" model="ir.actions.act_window">
+        <field name="name">Job Orders</field>
+        <field name="res_model">alfa.job.wip</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('quotation_id', '=', active_id)]</field>
+    </record>
+
+</odoo>

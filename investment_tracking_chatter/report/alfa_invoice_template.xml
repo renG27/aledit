@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="template_alfa_invoice_final">
+        <t t-call="web.html_container">
+            <t t="docs" t-value="docs.with_context(lang=docs.env.user.lang)"/>
+            <t t-set="company" t-value="docs and docs[0].env.company or env.company"/>
+            
+            <t t-foreach="docs" t-as="doc">
+                
+                <style type="text/css">
+                    .inv-layout {
+                        font-family: 'Helvetica', Arial, sans-serif;
+                        font-size: 11px;
+                        line-height: 1.4;
+                    }
+                    .text-end { text-align: right; }
+                    .text-center { text-align: center; }
+                    .text-uppercase { text-transform: uppercase; }
+                    .fw-bold { font-weight: bold; }
+                    
+                    .table-header {
+                        width: 100%;
+                        border-collapse: collapse;
+                        border: 1px solid black;
+                        margin-top: 16px;
+                    }
+                    .table-header th, .table-header td {
+                        border: 1px solid black;
+                        padding: 4px 6px;
+                    }
+                    .table-header th {
+                        background-color: #F0F0F0;
+                    }
+                    
+                    .content-area {
+                        padding-bottom: 200px;
+                    }
+                    
+                    .itc-footer {
+                        width: 100%;
+                        font-size: 10px;
+                        text-align: center;
+                        color: #555;
+                    }
+                </style>
+
+                <div class="footer">
+                    <div class="itc-footer">
+                        IF ANY QUESTIONS CONCERNING THIS INVOICE CONTACT: <span t-field="doc.salesperson_id.name"/>
+                        <br/>
+                        <strong>THANK YOU FOR YOUR BUSINESS</strong>
+                    </div>
+                </div>
+
+                <div class="page content-area inv-layout">
+                    
+                    <table style="width:100%; border-collapse:collapse; border:none; margin-bottom: 5px;">
+                        <tr>
+                            <td style="width:15%; vertical-align:top;">
+                                <img t-if="company and company.logo"
+                                     t-att-src="image_data_uri(company.logo)"
+                                     alt="Logo" style="max-height:60px; max-width:100%;"/>
+                            </td>
+                            <td style="width:85%; padding-left: 10px; vertical-align:top;">
+                                <div class="fw-bold text-uppercase"><span t-if="company" t-field="company.name"/></div>
+                                <div><span t-if="company.partner_id.street" t-field="company.partner_id.street"/></div>
+                                <div><span t-if="company.partner_id.street2" t-field="company.partner_id.street2"/></div>
+                                <div>
+                                    <span t-if="company.partner_id.city" t-field="company.partner_id.city"/>
+                                    <span t-if="company.partner_id.zip" t-field="company.partner_id.zip"/>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                    
+                    <div style="height: 3px; background-color: #000000; margin-bottom: 15px;"></div>
+                    
+                    <table style="width:100%; border-collapse:collapse; border:none; margin-bottom: 10px;">
+                        <tr>
+                            <td style="width:50%; vertical-align:top;">
+                                <h1 style="font-size: 28px; font-weight: bold; margin:0;">INVOICE</h1>
+                            </td>
+                            <td style="width:50%; vertical-align:top; line-height: 1.6;">
+                                <table style="width:100%; border:none;">
+                                    <tr>
+                                        <td style="width:30%;"><span class="fw-bold">DATE</span></td>
+                                        <td>: <span t-field="doc.invoice_date" t-options='{"format": "dd MMMM yyyy"}'/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="fw-bold">INV. NO</span></td>
+                                        <td>: <span t-field="doc.name"/></td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                    
+                    <table style="width:100%; border-collapse:collapse; border:none; margin-bottom: 10px;">
+                        <tr>
+                            <td style="width:50%; vertical-align:top;">
+                                <div class="fw-bold">BILL TO:</div>
+                                <div><span t-field="doc.partner_id.name"/></div>
+                                <div t-if="doc.partner_id.street">
+                                    <span t-field="doc.partner_id"
+                                          t-options='{"widget":"contact","fields":["address"],"no_marker": True, "separator": "&lt;br/&gt;"}'/>
+                                </div>
+                            </td>
+                            <td style="width:50%; vertical-align:top;">
+                                <div class="fw-bold">SHIP TO:</div>
+                                <div style="white-space: pre-line;" t-field="doc.ship_to_address"/>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <table class="table-header">
+                        <thead>
+                            <tr>
+                                <th style="width:25%; text-align:left;">SALES</th>
+                                <th style="width:25%; text-align:left;">PAYMENT TERMS</th>
+                                <th style="width:25%; text-align:left;">CONDITION RATE</th>
+                                <th style="width:25%; text-align:left;">DUE DATE</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span t-field="doc.salesperson_id.name"/></td>
+                                <td><span t-field="doc.payment_term"/></td>
+                                <td><span t-field="doc.condition_rate"/></td>
+                                <td><span t-field="doc.due_date" t-options='{"format": "dd/MM/yyyy"}'/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <table class="table-header">
+                        <thead>
+                            <tr>
+                                <th style="width:50%; text-align:left;">DESCRIPTION</th>
+                                <th style="width:10%; text-align:right;">QTY</th>
+                                <th style="width:20%; text-align:right;">UNIT PRICE</th>
+                                <th style="width:20%; text-align:right;">LINE TOTAL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="doc.invoice_line_ids" t-as="line">
+                                <td><span t-field="line.name"/></td>
+                                <td class="text-end"><span t-field="line.quantity" t-options='{"widget":"float","precision": 2}'/></td>
+                                <td class="text-end">
+                                    <span t-esc="'{0} {1:,.2f}'.format(doc.env.company.currency_id.symbol, line.unit_price)"/>
+                                </td>
+                                <td class="text-end">
+                                    <span t-esc="'{0} {1:,.2f}'.format(doc.env.company.currency_id.symbol, line.line_total)"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <table style="width:100%; border-collapse:collapse; border:none; margin-top: 20px; page-break-inside: avoid;">
+                        <tr style="vertical-align:top;">
+                            <td style="width:60%;">
+                                <div class="fw-bold">SPECIAL NOTES AND INSTRUCTIONS:</div>
+                                <div style="white-space: pre-line; min-height: 40px;" t-field="doc.special_notes"/>
+                                
+                                <div style="margin-top: 15px;">MAKE ALL CHECK PAYABLE TO <span class="fw-bold text-uppercase" t-field="doc.bank_account_holder"/>.</div>
+                                <div style="margin-top: 10px;">
+                                    ACCOUNT : <span t-field="doc.bank_account_number"/><br/>
+                                    BANK NAME : <span t-field="doc.bank_name"/><br/>
+                                    A/N : <span t-field="doc.bank_account_holder"/>
+                                </div>
+                            </td>
+                            
+                            <td style="width:40%; text-align:right;">
+                                <table style="width: 80%; margin-left: auto; border:none;">
+                                    <tr>
+                                        <td style="padding: 4px;"><span class="fw-bold">GRAND TOTAL</span></td>
+                                        <td style="padding: 4px;" class="text-end">
+                                            <span class="fw-bold" t-esc="'{0} {1:,.2f}'.format(doc.env.company.currency_id.symbol, doc.amount_total)"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                                
+                                <div style="margin-top: 20px; padding-top: 60px; text-align: center;">
+                                    <div>BEST REGARDS</div>
+                                    <div style="padding-top: 60px;" class="fw-bold">
+                                        <u t-esc="doc.signer_name or '________________'"/>
+                                    </div>
+                                    <div class="fw-bold">
+                                        <span t-field="doc.signer_position"/>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+
+                </div>
+                
+            </t>
+        </t>
+    </template>
+</odoo>
